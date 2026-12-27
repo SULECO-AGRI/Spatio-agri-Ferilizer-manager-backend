@@ -1,4 +1,3 @@
-import { parseNotesHelper } from "./vra-map.service";
 import prisma from "../config/prisma";
 import {
   PilotQueryDTO,
@@ -18,6 +17,7 @@ import { PaginatedResult } from "../types/common.types";
 import { JwtPayload } from "../types/auth.types";
 import { AppError } from "../utils/AppError";
 import { logActivity } from "../utils/activityLogger";
+import { parseNotesHelper } from "../utils/missionNotes";
 import { SystemSettingService } from "./system-setting.service";
 import { CostEstimationService } from "./cost-estimation.service";
 import { getPaginationOffsets, buildPaginationMeta } from "../utils/pagination";
@@ -1486,5 +1486,3 @@ export class PilotService {
     };
   }
 }
-
-

@@ -12,7 +12,6 @@ out/
 # Environment Variables & Secrets
 .env
 .env.*
-!.env.example
 
 # Logs and Debug Output
 *.log

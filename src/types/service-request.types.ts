@@ -1,5 +1,4 @@
-import { PaginationMeta } from "./common.types";
-import { PageInfo } from "../utils/pagination";
+import { PaginationMeta, PageInfo } from "./common.types";
 
 export interface CreateServiceRequestDTO {
   fieldId: number;

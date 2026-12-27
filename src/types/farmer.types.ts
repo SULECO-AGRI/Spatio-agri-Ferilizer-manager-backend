@@ -1,7 +1,4 @@
-import { PaginationMeta, PaginatedResult } from "./common.types";
-export { PaginationMeta, PaginatedResult };
-
-
+import { PaginationMeta } from "./common.types";
 
 export interface FarmerQueryDTO {
   page?: number;

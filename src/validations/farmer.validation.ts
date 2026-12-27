@@ -166,32 +166,3 @@ export const createFieldSchema = z.object({
     .max(50, "Village cannot exceed 50 characters")
     .transform((val) => val.trim()),
 });
-
-/**
- * 7. Body Validation: Update Farmer Profile
- */
-export const updateFarmerProfileSchema = z.object({
-  firstName: z
-    .string()
-    .min(2, "First name must be at least 2 characters")
-    .max(50, "First name cannot exceed 50 characters")
-    .optional(),
-  lastName: z
-    .string()
-    .min(2, "Last name must be at least 2 characters")
-    .max(50, "Last name cannot exceed 50 characters")
-    .optional(),
-  mobile: z
-    .string()
-    .regex(/^(?:0|94|\+94)?7[0-9]{8}$/, "Invalid Sri Lankan mobile number format")
-    .optional(),
-  nic: z
-    .string()
-    .regex(/^(?:[0-9]{9}[vVxX]|[0-9]{12})$/, "Invalid Sri Lankan NIC format")
-    .optional(),
-  address: z
-    .string()
-    .min(5, "Address must be at least 5 characters")
-    .max(255, "Address cannot exceed 255 characters")
-    .optional(),
-});

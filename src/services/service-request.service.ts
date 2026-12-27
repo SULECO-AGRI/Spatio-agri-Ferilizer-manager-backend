@@ -1,4 +1,3 @@
-import { parseNotesHelper } from "./vra-map.service";
 import prisma from "../config/prisma";
 import {
   CreateServiceRequestDTO,
@@ -10,7 +9,6 @@ import {
   ServiceRequestDetailDTO,
   PaginatedServiceRequestsResponseDTO,
   CursorPaginatedServiceRequestsResponseDTO,
-  CandidatePilotDTO,
   CandidatePilotsResponseDTO,
 } from "../types/service-request.types";
 import { JwtPayload } from "../types/auth.types";
@@ -29,6 +27,7 @@ import {
 } from "../utils/cache";
 import { AppError } from "../utils/AppError";
 import { logActivity } from "../utils/activityLogger";
+import { parseNotesHelper } from "../utils/missionNotes";
 import {
   getPaginationOffsets,
   buildPaginationMeta,
@@ -1412,8 +1411,7 @@ export class ServiceRequestService {
    * Calculates a granular cost estimation breakdown for a given field or parameters
    */
   public static async estimateCost(
-    params: EstimateCostQueryParams,
-    requestUser?: JwtPayload
+    params: EstimateCostQueryParams
   ): Promise<CostEstimationBreakdown> {
     let area = params.area;
     let cropType = params.cropType;
@@ -1437,6 +1435,3 @@ export class ServiceRequestService {
     });
   }
 }
-
-
-

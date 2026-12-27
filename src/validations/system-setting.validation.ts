@@ -18,5 +18,3 @@ export const updateSystemSettingsSchema = z.object({
     .record(z.string(), z.number().positive("Rate must be positive."))
     .optional(),
 });
-
-export type UpdateSystemSettingsInput = z.infer<typeof updateSystemSettingsSchema>;

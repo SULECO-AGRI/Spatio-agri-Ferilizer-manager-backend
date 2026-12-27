@@ -90,7 +90,6 @@ export const getRedisClient = (): Redis | null => {
       // Filter harmless transient reconnect notices
       if (!hasLoggedOfflineWarning && !error.message.includes("ECONNRESET")) {
         hasLoggedOfflineWarning = true;
-        const target = redisUrl ? "Cloud Redis" : `${defaultOptions.host}:${defaultOptions.port}`;
         console.warn(
           `\x1b[33m[Redis]\x1b[0m Connection warning (${error.message}). Operating with direct PostgreSQL fallback.`
         );
@@ -143,17 +142,3 @@ export const closeRedis = async (): Promise<void> => {
     }
   }
 };
-
-/**
- * Injects a custom or mock Redis client instance (primarily for automated testing)
- */
-export const setCustomRedisClient = (
-  customClient: Redis | null,
-  readyState = true
-): void => {
-  redisClient = customClient;
-  isReady = readyState;
-  hasLoggedOfflineWarning = false;
-};
-
-export default getRedisClient;

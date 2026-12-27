@@ -62,10 +62,3 @@ export const verifyAccessToken = (token: string): JwtPayload => {
 export const verifyRefreshToken = (token: string): JwtPayload => {
   return jwt.verify(token, refreshSecretKey) as JwtPayload;
 };
-
-/**
- * Backward-compatible helper for verifying access token
- */
-export const verifyToken = (token: string): JwtPayload => {
-  return verifyAccessToken(token);
-};

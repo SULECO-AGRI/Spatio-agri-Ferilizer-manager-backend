@@ -11,10 +11,10 @@ import {
   FarmerPaymentQueryDTO,
   FarmerPaymentsResponseDTO,
   FarmerPaymentItemDTO,
-  PaginatedResult,
 } from "../types/farmer.types";
 import { JwtPayload } from "../types/auth.types";
 import { AppError } from "../utils/AppError";
+import { PaginatedResult } from "../types/common.types";
 import { getPaginationOffsets, buildPaginationMeta } from "../utils/pagination";
 import { RequestStatus, MissionStatus } from "../generated/prisma/enums";
 import {
@@ -894,4 +894,3 @@ export class FarmerService {
     };
   }
 }
-

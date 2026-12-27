@@ -244,13 +244,8 @@ export const globalApiLimiter = createDistributedRateLimiter({
   limit:
     Number(process.env.RATE_LIMIT_GLOBAL_MAX) ||
     (process.env.NODE_ENV === "production" ? 1000 : 2500),
-  skip: (req: Request) => {
-    // Disable rate limiting if explicitly set in environment
-    if (process.env.RATE_LIMIT_ENABLED === "false") {
-      return true;
-    }
-    return false;
-  },
+  // Disable rate limiting if explicitly set in environment
+  skip: () => process.env.RATE_LIMIT_ENABLED === "false",
   message: "Too many requests from this IP, please try again after 15 minutes.",
 });
 

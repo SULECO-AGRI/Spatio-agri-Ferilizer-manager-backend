@@ -1,6 +1,6 @@
-import { VraMapController } from "../controllers/vra-map.controller";
 import { Router } from "express";
 import { ServiceRequestController } from "../controllers/service-request.controller";
+import { VraMapController } from "../controllers/vra-map.controller";
 import { authenticate, authorize } from "../middlewares/auth.middleware";
 import {
   validateParams,
@@ -130,7 +130,6 @@ router.delete(
   ServiceRequestController.deleteServiceRequest
 );
 
-
 /**
  * @route   POST /service-requests/:id/missions/:missionId/vra-map/upload
  * @desc    Admin uploads NDVI to VRA Prescription Map for Pilot
@@ -154,4 +153,3 @@ router.get(
 );
 
 export default router;
-

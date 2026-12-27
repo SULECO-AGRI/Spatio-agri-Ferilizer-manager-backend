@@ -38,9 +38,6 @@ export class SystemSettingService {
   private static readonly CACHE_TTL_MS = 30_000;
 
   /**
-   * Retrieves all dynamic system settings from DB with fallback defaults
-   */
-  /**
    * Synchronous accessor for fast pricing engine calculations
    */
   public static getCachedSettingsSync(): SystemSettingsDTO {
@@ -63,6 +60,9 @@ export class SystemSettingService {
     };
   }
 
+  /**
+   * Retrieves all dynamic system settings from DB with fallback defaults
+   */
   public static async getSettings(): Promise<SystemSettingsDTO> {
     const now = Date.now();
     if (this.cachedSettings && now - this.lastCacheTime < this.CACHE_TTL_MS) {
@@ -131,42 +131,6 @@ export class SystemSettingService {
         updatedAt: new Date(),
       };
     }
-  }
-
-  /**
-   * Helper to retrieve only current pilot commission percentage (e.g. 70)
-   */
-  public static async getPilotCommissionPercentage(): Promise<number> {
-    const settings = await this.getSettings();
-    return settings.pilotCommissionPercentage;
-  }
-
-  /**
-   * Helper to retrieve base cost per hectare in LKR
-   */
-  public static async getCostPerHectare(): Promise<number> {
-    const settings = await this.getSettings();
-    return settings.costPerHectare;
-  }
-
-  /**
-   * Calculates pilot earnings and platform cut dynamically
-   */
-  public static async calculatePilotEarnings(totalCost: number): Promise<{
-    pilotEarnings: number;
-    companyCommission: number;
-    pilotCommissionPercentage: number;
-  }> {
-    const pilotPct = await this.getPilotCommissionPercentage();
-    const safeCost = Math.max(0, Number(totalCost) || 0);
-    const pilotEarnings = Math.round((safeCost * pilotPct) / 100);
-    const companyCommission = safeCost - pilotEarnings;
-
-    return {
-      pilotEarnings,
-      companyCommission,
-      pilotCommissionPercentage: pilotPct,
-    };
   }
 
   /**

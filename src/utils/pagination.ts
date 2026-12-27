@@ -1,7 +1,4 @@
-import { PaginationMeta, PageInfo } from "../types/common.types";
-
-export { PageInfo };
-
+import { PaginationMeta } from "../types/common.types";
 
 /**
  * Encodes an opaque, URL-safe Base64 cursor string

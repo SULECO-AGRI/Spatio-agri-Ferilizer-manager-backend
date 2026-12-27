@@ -25,18 +25,6 @@ export class FertilizerCostEstimationService {
   public static readonly MINIMUM_DISPATCH_FEE = 3500;
 
   /**
-   * Base rate (LKR / acre) by fertilizer operation type
-   */
-  public static readonly OPERATION_BASE_RATES: Record<string, number> = {
-    FERTILIZING: 2500,
-    FERTILIZER: 2500,
-    PRECISION_SPRAYING: 2800,
-    PEST_CONTROL_SPRAY: 3000,
-    SEED_BROADCASTING: 2200,
-    DEFAULT: 2500,
-  };
-
-  /**
    * Priority urgency multipliers
    */
   public static readonly PRIORITY_MULTIPLIERS: Record<PriorityLevel, number> = {
@@ -245,5 +233,3 @@ export class FertilizerCostEstimationService {
     };
   }
 }
-
-export default FertilizerCostEstimationService;

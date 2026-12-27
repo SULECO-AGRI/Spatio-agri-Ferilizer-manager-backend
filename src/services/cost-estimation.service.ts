@@ -9,23 +9,11 @@
 import {
   CostEstimationParams,
   CostEstimationBreakdown,
-  PriorityLevel,
 } from "../types/cost-estimation.types";
 import { FertilizerCostEstimationService } from "./fertilizer-cost-estimation.service";
 import { DroneMappingCostEstimationService } from "./drone-mapping-cost-estimation.service";
 
 export class CostEstimationService {
-  /**
-   * Currency used across the system
-   */
-  public static readonly CURRENCY = "LKR";
-
-  /**
-   * References to individual specialized estimators for direct access
-   */
-  public static readonly fertilizer = FertilizerCostEstimationService;
-  public static readonly droneMapping = DroneMappingCostEstimationService;
-
   /**
    * Determines if the given serviceType corresponds to Drone Mapping
    */
@@ -51,20 +39,4 @@ export class CostEstimationService {
 
     return FertilizerCostEstimationService.calculateEstimatedCost(params);
   }
-
-  /**
-   * Backward compatibility proxy for crop classification
-   */
-  public static classifyCrop(cropType: string) {
-    return FertilizerCostEstimationService.classifyCrop(cropType);
-  }
-
-  /**
-   * Backward compatibility proxy for area discount
-   */
-  public static getAreaDiscountPercent(areaAcres: number) {
-    return FertilizerCostEstimationService.getAreaDiscountPercent(areaAcres);
-  }
 }
-
-export default CostEstimationService;

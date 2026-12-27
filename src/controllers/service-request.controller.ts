@@ -180,8 +180,7 @@ export class ServiceRequestController {
   public static estimateCost = asyncHandler(
     async (req: Request, res: Response): Promise<void> => {
       const breakdown = await ServiceRequestService.estimateCost(
-        req.query as any,
-        req.user
+        req.query as any
       );
 
       sendSuccess(
@@ -192,5 +191,3 @@ export class ServiceRequestController {
     }
   );
 }
-
-

@@ -1,6 +1,6 @@
-import { VraMapController } from "../controllers/vra-map.controller";
 import { Router } from "express";
 import { PilotController } from "../controllers/pilot.controller";
+import { VraMapController } from "../controllers/vra-map.controller";
 import { authenticate, authorize } from "../middlewares/auth.middleware";
 import {
   validateParams,
@@ -19,7 +19,6 @@ import {
   pilotPayoutQuerySchema,
   pilotReviewQuerySchema,
 } from "../validations/pilot.validation";
-
 
 const router = Router();
 
@@ -153,7 +152,6 @@ router.patch(
   PilotController.respondToMission
 );
 
-
 /**
  * @route   GET /pilots/:id/payouts
  * @desc    Get financial payouts and settlement ledger for the pilot
@@ -191,7 +189,6 @@ router.delete(
   validateParams(pilotIdParamSchema),
   PilotController.deletePilot
 );
-
 
 /**
  * @route   POST /pilots/:id/missions/:missionId/vra-map/request

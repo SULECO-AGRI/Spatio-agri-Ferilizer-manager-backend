@@ -14,11 +14,10 @@ import {
   CandidatePilotsResponseDTO,
 } from "../types/service-request.types";
 import { MissionStatus, PilotStatus } from "../generated/prisma/enums";
-
 import {
   SRI_LANKA_DISTRICT_COORDINATES,
   DEFAULT_BASE_COORDINATES,
-} from "./pilot-ranking.service";
+} from "../constants/districts";
 
 export interface ServiceAreaCoverageResult {
   isCovered: boolean;
@@ -569,5 +568,3 @@ export class PilotSuggestionService {
     };
   }
 }
-
-export default PilotSuggestionService;

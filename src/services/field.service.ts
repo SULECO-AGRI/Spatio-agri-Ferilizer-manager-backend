@@ -260,19 +260,7 @@ export class FieldService {
   }
 
   /**
-   * 3. GET FIELDS BY FARMER ID
-   * Access: Admin or the respective Farmer
-   */
-  public static async getFieldsByFarmerId(
-    farmerId: number,
-    query: FieldQueryDTO,
-    requestUser?: JwtPayload
-  ): Promise<PaginatedFieldsResponseDTO> {
-    return this.getAllFields({ ...query, farmerId }, requestUser);
-  }
-
-  /**
-   * 3.1 GET FIELDS FOR AUTHENTICATED USER
+   * 3. GET FIELDS FOR AUTHENTICATED USER
    * User ID is automatically fetched from the authenticated JWT token payload.
    * Access: Farmer (fetches own fields) or Admin (can fetch own or specify farmerId)
    */
@@ -562,4 +550,3 @@ export class FieldService {
     };
   }
 }
-

@@ -25,21 +25,6 @@ export class DroneMappingCostEstimationService {
   public static readonly MINIMUM_DISPATCH_FEE = 4500;
 
   /**
-   * Base rate (LKR / acre) by Drone Mapping sensor & survey tier
-   */
-  public static readonly MAPPING_BASE_RATES: Record<string, number> = {
-    DRONE_MAPPING: 3800,
-    MAPPING: 3800,
-    MULTISPECTRAL: 3800,
-    NDVI: 3800,
-    RGB_SURVEY: 3000,
-    ORTHOMOSAIC: 3000,
-    THERMAL_MAPPING: 4200,
-    ELEVATION_CONTOUR: 3500,
-    DEFAULT: 3800,
-  };
-
-  /**
    * Priority urgency multipliers for mapping deliverables
    */
   public static readonly PRIORITY_MULTIPLIERS: Record<PriorityLevel, number> = {
@@ -286,5 +271,3 @@ export class DroneMappingCostEstimationService {
     };
   }
 }
-
-export default DroneMappingCostEstimationService;
